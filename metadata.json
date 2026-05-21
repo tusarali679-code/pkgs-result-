@@ -1,0 +1,6 @@
+{
+  "name": "পুষ্পকলি কিন্ডার গার্টেন স্কুল - রেজাল্ট পোর্টাল",
+  "description": "একাডেমিক রেজাল্ট দেখা, প্রিন্ট করা এবং শিক্ষক ও শিক্ষার্থীদের জন্য রুটিন ও ক্লাস-ভিত্তিক র‍্যাঙ্কিং ম্যানেজমেন্ট সিস্টেম।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

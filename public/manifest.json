@@ -1,0 +1,22 @@
+{
+  "short_name": "রেজাল্ট পোর্টাল",
+  "name": "Student Result Portal",
+  "icons": [
+    {
+      "src": "/launcher.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/launcher.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#4f46e5",
+  "theme_color": "#4f46e5",
+  "display": "standalone",
+  "orientation": "portrait"
+}

@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "SubjectMark": {
+      "title": "SubjectMark",
+      "description": "Marks for a class subject",
+      "type": "object",
+      "properties": {
+        "subjectName": { "type": "string" },
+        "marks": { "type": "integer" },
+        "grade": { "type": "string" },
+        "gpa": { "type": "number" }
+      },
+      "required": ["subjectName", "marks", "grade", "gpa"]
+    },
+    "StudentResult": {
+      "title": "StudentResult",
+      "description": "Student marksheet and result",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "roll": { "type": "integer" },
+        "className": { "type": "string" },
+        "section": { "type": "string" },
+        "examType": { "type": "string" },
+        "year": { "type": "integer" },
+        "subjectMarks": { "type": "array" },
+        "totalMarks": { "type": "number" },
+        "gpa": { "type": "number" },
+        "grade": { "type": "string" },
+        "remarks": { "type": "string" }
+      },
+      "required": ["id", "name", "roll", "className", "section", "examType", "year", "subjectMarks", "totalMarks", "gpa", "grade", "remarks"]
+    },
+    "ExamRoutineItem": {
+      "title": "ExamRoutineItem",
+      "description": "Exam routine calendar session",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "className": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "roomNumber": { "type": "string" }
+      },
+      "required": ["id", "className", "subjectName", "date", "time", "roomNumber"]
+    },
+    "PortalConfig": {
+      "title": "PortalConfig",
+      "description": "Information about currently published exams and portal status",
+      "type": "object",
+      "properties": {
+        "publishedExam": { "type": "string" },
+        "isPublished": { "type": "boolean" },
+        "noticeText": { "type": "string" }
+      },
+      "required": ["publishedExam", "isPublished", "noticeText"]
+    }
+  },
+  "firestore": {
+    "students_results/{resultId}": {
+      "schema": "StudentResult",
+      "description": "All student marksheets and dynamic exam results"
+    },
+    "exam_routines/{routineId}": {
+      "schema": "ExamRoutineItem",
+      "description": "Scheduled exam calendar information"
+    },
+    "portal_config/config": {
+      "schema": "PortalConfig",
+      "description": "Global settings for publishing exams and notices"
+    }
+  }
+}

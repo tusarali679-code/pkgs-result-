@@ -1,0 +1,267 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Noto+Sans+Bengali:wght@300;400;500;600;700;800;900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans Bengali", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-core: var(--brand-core);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-light: var(--brand-light);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-glow: var(--brand-glow);
+}
+
+:root {
+  /* Default Emerald Theme */
+  --brand-core: #059669; /* emerald-600 */
+  --brand-hover: #047857; /* emerald-700 */
+  --brand-light: #ecfdf5; /* emerald-50 */
+  --brand-dark: #064e3b; /* emerald-900 */
+  --brand-glow: rgba(5, 150, 105, 0.15);
+}
+
+[data-theme="navy"] {
+  --brand-core: #2563eb; /* blue-600 */
+  --brand-hover: #1d4ed8; /* blue-700 */
+  --brand-light: #f0f6ff; /* blue-50 */
+  --brand-dark: #1e3a8a; /* blue-900 */
+  --brand-glow: rgba(37, 99, 235, 0.15);
+}
+
+[data-theme="slate"] {
+  --brand-core: #475569; /* slate-600 */
+  --brand-hover: #334155; /* slate-700 */
+  --brand-light: #f8fafc; /* slate-50 */
+  --brand-dark: #0f172a; /* slate-900 */
+  --brand-glow: rgba(71, 85, 105, 0.1);
+}
+
+[data-theme="amber"] {
+  --brand-core: #d97706; /* amber-600 */
+  --brand-hover: #b45309; /* amber-700 */
+  --brand-light: #fffbeb; /* amber-50 */
+  --brand-dark: #78350f; /* amber-900 */
+  --brand-glow: rgba(217, 119, 6, 0.15);
+}
+
+/* Custom print layouts for perfect margins and zero clutters */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm 12mm 8mm 12mm; /* Academic safe print area margins */
+  }
+
+  /* Set background and reset padding of document rules */
+  body, html {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm !important;
+    height: auto !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    visibility: hidden !important; /* Hide other background elements by default */
+  }
+
+  /* Force print elements with class .marksheet-printable-card or .routine-printable-card to be fully visible */
+  .marksheet-printable-card, .marksheet-printable-card *,
+  .routine-printable-card, .routine-printable-card * {
+    visibility: visible !important;
+  }
+
+  /* Position printable cards at the absolute top-left of the A4 print canvas */
+  .marksheet-printable-card {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 186mm !important;
+    box-sizing: border-box !important;
+    padding: 8mm !important;
+    border: 4px double #1e293b !important; /* Professional double academic border */
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    display: block !important;
+  }
+
+  .routine-printable-card {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 186mm !important;
+    box-sizing: border-box !important;
+    padding: 8mm !important;
+    border: 2px solid #1e293b !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    display: block !important;
+  }
+
+  /* Make sure background logo watermark displays on print paper */
+  .marksheet-watermark {
+    opacity: 0.055 !important; /* Perfect academic faded print watermark */
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    display: block !important;
+  }
+
+  .marksheet-header-logo {
+    opacity: 1 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    display: block !important;
+  }
+
+  /* Hide print headers, controls, sidebars, close buttons, and tabs */
+  header, footer, nav, aside, form, button, hr,
+  .print\:hidden, [class*="print:hidden"],
+  #close-preview-btn, #print-action-btn, #print-routine-btn,
+  #close-inspect-modal-btn, [id$="-btn"], .sticky {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Reset the deep nests of flex boxes and page structures for full width */
+  #root, #root > div, main, .w-full, .max-w-2xl, .max-w-3xl, .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Force print text colors inside cards */
+  .text-slate-900, .text-slate-800, .text-slate-700, .text-slate-650 {
+    color: #000000 !important;
+  }
+
+  .text-slate-450, .text-slate-455, .text-slate-500 {
+    color: #374151 !important;
+  }
+
+  .border-brand-light, .border-slate-200 {
+    border-color: #94a3b8 !important;
+  }
+
+  /* Double border effect for classic academic prints */
+  .border-2, .border-3 {
+    border-width: 2px !important;
+    border-color: #1e293b !important;
+    border-style: solid !important;
+  }
+
+  /* Hide scrollbars during prints */
+  .overflow-y-auto, .max-h-\[92vh\], .max-h-\[90vh\] {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+}
+
+/* Google Sign-in button modern material styling */
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-appearance: none;
+  background-color: WHITE;
+  background-image: none;
+  border: 1px solid #747775;
+  -webkit-border-radius: 20px;
+  border-radius: 20px;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  color: #1f1f1f;
+  cursor: pointer;
+  font-family: 'Roboto', arial, sans-serif;
+  font-size: 14px;
+  height: 40px;
+  letter-spacing: 0.25px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 12px;
+  position: relative;
+  text-align: center;
+  -webkit-transition: background-color .218s, border-color .218s, box-shadow .218s;
+  transition: background-color .218s, border-color .218s, box-shadow .218s;
+  vertical-align: middle;
+  white-space: nowrap;
+  width: auto;
+  max-width: 400px;
+  min-width: min-content;
+}
+
+.gsi-material-button .gsi-material-button-icon {
+  height: 20px;
+  margin-right: 12px;
+  min-width: 20px;
+  width: 20px;
+}
+
+.gsi-material-button .gsi-material-button-content-wrapper {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  height: 100%;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+}
+
+.gsi-material-button .gsi-material-button-contents {
+  flex-grow: 1;
+  font-family: inherit;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.gsi-material-button .gsi-material-button-state {
+  -webkit-transition: opacity .218s;
+  transition: opacity .218s;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.gsi-material-button:hover .gsi-material-button-state {
+  background-color: #303030;
+  opacity: 0.08;
+}
+
+.gsi-material-button:focus .gsi-material-button-state {
+  background-color: #303030;
+  opacity: 0.12;
+}
+
+.gsi-material-button:active .gsi-material-button-state {
+  background-color: #303030;
+  opacity: 0.16;
+}
+
+.gsi-material-button:disabled {
+  cursor: default;
+  background-color: #ffffff1f;
+  border-color: #1f1f1f1f;
+}
+
+.gsi-material-button:disabled .gsi-material-button-contents {
+  color: #1f1f1f3d;
+}
+
+.gsi-material-button:disabled .gsi-material-button-icon path {
+  fill: #1f1f1f3d;
+}
+
